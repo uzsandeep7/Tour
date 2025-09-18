@@ -1,0 +1,48 @@
+@model TourismApp.Models.Booking
+
+@{
+    ViewData["Title"] = "Book Tour";
+    var travelPackage = ViewData["TravelPackage"] as TourismApp.Models.TravelPackage;
+}
+
+<h1>Book Tour</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <h3>@travelPackage?.Title</h3>
+        <p><strong>Agency:</strong> @travelPackage?.Agency?.Name</p>
+        <p><strong>Duration:</strong> @travelPackage?.DurationDays days</p>
+        <p><strong>Price:</strong> $@travelPackage?.Price</p>
+        <p><strong>Group Size Limit:</strong> @travelPackage?.GroupSizeLimit participants</p>
+        <p><strong>Description:</strong> @travelPackage?.Description</p>
+    </div>
+    <div class="col-md-4">
+        <form asp-action="Book">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="TravelPackageId" />
+            
+            <div class="form-group mb-3">
+                <label asp-for="TourDateId" class="control-label">Select Tour Date</label>
+                <select asp-for="TourDateId" class="form-control" asp-items="ViewBag.TourDateId">
+                    <option value="">Choose a date (optional)</option>
+                </select>
+                <span asp-validation-for="TourDateId" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Participants" class="control-label">Number of Participants</label>
+                <input asp-for="Participants" class="form-control" min="1" max="@travelPackage?.GroupSizeLimit" />
+                <span asp-validation-for="Participants" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <input type="submit" value="Book Now" class="btn btn-primary" />
+                <a asp-action="Details" asp-route-id="@travelPackage?.Id" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

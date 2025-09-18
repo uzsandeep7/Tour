@@ -1,0 +1,64 @@
+@model TourismApp.Models.Booking
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Booking</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="TouristUserId" class="control-label"></label>
+                <input asp-for="TouristUserId" class="form-control" />
+                <span asp-validation-for="TouristUserId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TravelPackageId" class="control-label"></label>
+                <select asp-for="TravelPackageId" class="form-control" asp-items="ViewBag.TravelPackageId"></select>
+                <span asp-validation-for="TravelPackageId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TourDateId" class="control-label"></label>
+                <select asp-for="TourDateId" class="form-control" asp-items="ViewBag.TourDateId"></select>
+                <span asp-validation-for="TourDateId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Participants" class="control-label"></label>
+                <input asp-for="Participants" class="form-control" />
+                <span asp-validation-for="Participants" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <select asp-for="Status" class="form-control"></select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PaymentStatus" class="control-label"></label>
+                <select asp-for="PaymentStatus" class="form-control"></select>
+                <span asp-validation-for="PaymentStatus" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreatedAt" class="control-label"></label>
+                <input asp-for="CreatedAt" class="form-control" />
+                <span asp-validation-for="CreatedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
